@@ -1,0 +1,9 @@
+{
+  "name": "Local Job Finder",
+  "short_name": "Local Jobs",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f8fc",
+  "theme_color": "#123b72",
+  "icons": []
+}

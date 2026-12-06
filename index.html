@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b72">
+  <meta name="description" content="Find local jobs near you with Local Job Finder.">
+  <title>Local Job Finder</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">LJ</span><span>Local Job Finder<small>Your town. Your next opportunity.</small></span></a>
+    <nav><button class="nav-btn active" data-view="jobs">Find jobs</button><button class="nav-btn" data-view="post">Post a job</button><button class="nav-btn" data-view="account">My account</button></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div><p class="eyebrow">LOCAL OPPORTUNITIES, MADE SIMPLE</p><h1>Find work closer<br>to <em>home.</em></h1><p class="hero-copy">Discover jobs in your town and nearby areas. Employers can share vacancies directly.</p></div>
+      <div class="hero-art"><div class="pin">⌖</div><div class="art-label">Opportunities near you</div><div class="art-dot d1"></div><div class="art-dot d2"></div><div class="art-dot d3"></div></div>
+    </section>
+
+    <section id="jobs-view" class="view">
+      <div class="section-head"><div><p class="eyebrow">EXPLORE OPPORTUNITIES</p><h2>Find your next job</h2></div><span id="job-count" class="muted"></span></div>
+      <div class="search-panel">
+        <label>What job are you looking for?<input id="search-input" placeholder="e.g. cashier, delivery, computer operator"></label>
+        <label>Town / district<input id="location-input" placeholder="e.g. Visakhapatnam"></label>
+        <label>Job type<select id="type-filter"><option value="">All job types</option><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option></select></label>
+        <button id="search-button" class="primary">Search jobs</button>
+      </div>
+      <div class="chips"><button class="chip" data-category="">All</button><button class="chip" data-category="Retail">Retail</button><button class="chip" data-category="Delivery">Delivery</button><button class="chip" data-category="Office">Office</button><button class="chip" data-category="Hospitality">Hospitality</button><button class="chip" data-category="Skilled work">Skilled work</button></div>
+      <div id="jobs-list" class="job-grid"></div>
+      <div id="empty-state" class="empty hidden"><div class="empty-icon">⌕</div><h3>No matching jobs yet</h3><p>Try another keyword or location. New vacancies will appear after approval.</p></div>
+    </section>
+
+    <section id="post-view" class="view hidden">
+      <div class="section-head"><div><p class="eyebrow">FOR LOCAL BUSINESSES</p><h2>Post a job vacancy</h2><p class="muted">Submit your vacancy for review. Approved jobs become visible to job seekers.</p></div></div>
+      <form id="job-form" class="form-card">
+        <div class="form-grid">
+          <label>Job title *<input name="title" required maxlength="80" placeholder="e.g. Store Assistant"></label>
+          <label>Company / shop name *<input name="company" required maxlength="100"></label>
+          <label>Town / district *<input name="location" required maxlength="100" placeholder="e.g. Gajuwaka, Visakhapatnam"></label>
+          <label>Category *<select name="category" required><option value="">Choose category</option><option>Retail</option><option>Delivery</option><option>Office</option><option>Hospitality</option><option>Healthcare</option><option>Skilled work</option><option>Other</option></select></label>
+          <label>Job type *<select name="type" required><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option></select></label>
+          <label>Salary (₹ per month)<input name="salary" placeholder="e.g. 12000 - 16000"></label>
+          <label>Experience required<input name="experience" placeholder="e.g. Fresher / 1 year"></label>
+          <label>Contact phone *<input name="phone" required inputmode="tel" pattern="[0-9+() -]{8,18}" placeholder="Employer contact number"></label>
+        </div>
+        <label>Job description *<textarea name="description" required rows="5" maxlength="1500" placeholder="Describe duties, working hours, qualifications and any other important details."></textarea></label>
+        <label class="check"><input type="checkbox" required> I confirm this is a genuine vacancy and the information is accurate. I will not ask applicants for job registration fees or deposits.</label>
+        <button class="primary" type="submit">Submit vacancy for review</button>
+        <p id="form-message" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <section id="account-view" class="view hidden">
+      <div class="section-head"><div><p class="eyebrow">ACCOUNT & MANAGEMENT</p><h2>My account</h2><p class="muted">Sign in to submit vacancies and manage your posts. Admin access is controlled by your Firebase account role.</p></div></div>
+      <div class="account-grid">
+        <form id="auth-form" class="form-card">
+          <h3>Sign in / create account</h3>
+          <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+          <label>Password<input name="password" type="password" minlength="6" required placeholder="At least 6 characters"></label>
+          <div class="button-row"><button class="primary" type="submit" data-auth="login">Sign in</button><button class="secondary" type="button" id="signup-button">Create account</button></div>
+          <button class="text-button hidden" type="button" id="logout-button">Sign out</button>
+          <p id="auth-message" class="form-message" role="status"></p>
+        </form>
+        <div class="form-card"><h3>My submitted jobs</h3><div id="my-jobs" class="stack"><p class="muted">Sign in to see your submissions.</p></div></div>
+      </div>
+      <div id="admin-panel" class="form-card hidden"><h3>Admin review queue</h3><p class="muted">Approve genuine vacancies or reject suspicious/incomplete posts.</p><div id="pending-jobs" class="stack"></div></div>
+    </section>
+  </main>
+  <footer><strong>Local Job Finder</strong><span>Check vacancy details before sharing personal information. Never pay money to get a job.</span><small>Independent local job listing platform · © <span id="year"></span></small></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
